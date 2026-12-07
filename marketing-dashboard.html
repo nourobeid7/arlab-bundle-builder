@@ -418,8 +418,8 @@ body{
   <div><h1>Marketing Dashboard</h1></div>
   <div class="header-right">
     <div class="ops-pill">Marketing Ops</div>
-    <span class="date-label" id="today-label">Week of November 23, 2026</span>
-    <span class="date-label" id="last-refresh-label">Last refresh: Dec 5, 2026</span>
+    <span class="date-label" id="today-label">Week of December 7, 2026</span>
+    <span class="date-label" id="last-refresh-label">Last refresh: Dec 7, 2026</span>
     <div class="arlab-badge">ARlab</div>
     <a href="./index.html" class="arlab-badge" style="color:#b8aef5;text-decoration:none;border-color:rgba(184,174,245,0.3)">↩ Intelligence Dashboard</a>
   </div>
@@ -437,6 +437,12 @@ body{
 <!-- ====================== SOCIAL AUDIT ====================== -->
 <div id="tab-social" class="tab-panel active">
 <div class="wrap">
+  <!-- Weekly growth strip · WoW follower gains · verified live Dec 7, 2026 -->
+  <div class="growth-strip" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px">
+    <div class="kpi"><div class="kpi-label">IG · Last 7 days</div><div class="kpi-val" style="color:#8fe3a2">+92</div><div class="kpi-sub"><span class="up">4,709 → 4,801 · +1.95% WoW · verified Dec 7</span></div></div>
+    <div class="kpi"><div class="kpi-label">LI · Last 7 days</div><div class="kpi-val" style="color:#8fe3a2">+9</div><div class="kpi-sub"><span class="up">20,173 → 20,182 · +0.04% WoW · verified Dec 7</span></div></div>
+  </div>
+
   <div class="kpi-row">
     <div class="kpi"><div class="kpi-label">Followers · Audited</div><div class="kpi-val">26K</div><div class="kpi-sub">LI 20K · IG 4.8K · TT 1.5K · Snap gated</div></div>
     <div class="kpi"><div class="kpi-label">Verified Handles</div><div class="kpi-val">1 / 4</div><div class="kpi-sub"><span class="up">IG ✓</span> · LI/TT/Snap unverified</div></div>
@@ -621,28 +627,28 @@ var SERVICES=[
 ];
 
 // ============================================================
-// SOCIAL AUDIT — verified Dec 5, 2026 from thearlab.com footer + public profiles
+// SOCIAL AUDIT — verified Dec 7, 2026 from thearlab.com footer + public profiles
 // ============================================================
 var SOCIAL_AUDIT=[
   {
     logo:"IG",logoCls:"p-ig",name:"Instagram",handle:"@the.arlab",
     verified:true,status:"warn",
     url:"https://www.instagram.com/the.arlab/",
-    // Instagram fetch blocked 2026-12-05 — number stale
-    stats:{Followers:"4,770",Cadence:"~2 / wk",Benchmark:"4-5 / wk"},
+    stats:{Followers:"4,801",Cadence:"~2 / wk",Benchmark:"4-5 / wk"},
     findings:[
       {t:"good",icon:"✓",text:"<b>Verified badge</b> live — the only ARlab handle with a blue check."},
+      {t:"good",icon:"✓",text:"<b>+92 followers in the last 7 days</b> (4,709 → 4,801) — compounding at ~1.95% WoW. Keep the cadence push."},
       {t:"crit",icon:"⚠",text:"<b>Current cadence ~2 posts / week</b> after a long 2025 silent stretch — half the 4-5/wk benchmark for a verified MENA creative shop."},
       {t:"issue",icon:"!",text:"<b>Reels under-indexed</b> vs feed carousels — algorithm now favors Reels 3:1. Shift ratio to 3 Reels : 1 carousel."},
       {t:"issue",icon:"!",text:"<b>Stories cadence near-zero</b> — daily Stories compound DM intent. Target 3-5 Stories / day."},
-      {t:"issue",icon:"!",text:"<b>No CTA in bio</b> — 4,770 followers with no clickable brief path beyond Linktree."}
+      {t:"issue",icon:"!",text:"<b>No CTA in bio</b> — 4,801 followers with no clickable brief path beyond Linktree."}
     ]
   },
   {
     logo:"TT",logoCls:"p-tt",name:"TikTok",handle:"@the.arlab",
     verified:false,status:"warn",
     url:"https://www.tiktok.com/@the.arlab",
-    // TikTok fetch blocked 2026-12-05 — number stale
+    // TikTok fetch blocked 2026-12-07 — number stale
     stats:{Cadence:"~1-2 / wk",Benchmark:"5-7 / wk",Verified:"✗"},
     findings:[
       {t:"good",icon:"✓",text:"<b>Handle secured</b> — @the.arlab locked and linked from site footer."},
@@ -655,9 +661,9 @@ var SOCIAL_AUDIT=[
     logo:"in",logoCls:"p-li",name:"LinkedIn",handle:"/company/the-arlab",
     verified:false,status:"warn",
     url:"https://www.linkedin.com/company/the-arlab/",
-    stats:{Followers:"~20,179",Cadence:"~1 / wk",Benchmark:"3-5 / wk"},
+    stats:{Followers:"~20,182",Cadence:"~1 / wk",Benchmark:"3-5 / wk"},
     findings:[
-      {t:"good",icon:"✓",text:"<b>20,179 followers</b> — roughly par with IG, which is rare for a MENA creative shop. B2B lane is working."},
+      {t:"good",icon:"✓",text:"<b>20,182 followers</b> — roughly par with IG, which is rare for a MENA creative shop. B2B lane is working."},
       {t:"crit",icon:"⚠",text:"<b>Cadence ~1 post / week</b> — benchmark for a 4K+ agency page is 3-5 / wk. Every missed day is reach decay."},
       {t:"issue",icon:"!",text:"<b>Posts lean case-study only</b> — add 2 \"ARlab POV\" posts / wk from Nour / Wissam; founder POV outperforms brand page 3-4x."},
       {t:"issue",icon:"!",text:"<b>Only 15 of ~50 employees</b> list ARlab — missing 35 free advocates and ~10x compounding reach."}
@@ -1339,13 +1345,12 @@ function copyEN(btn){
 // ============================================================
 var EVENTS=[
   // DECEMBER
-  {date:"Dec 2",name:"55th Eid Al Etihad",venue:"A Family of Families · UAE National Day",market:"uae",month:"dec",why:"UAE identity window opens. Brand rebrand + patriotic content peaks.",services:["Branding","OOH Billboards","AI Creative Content","Social AR Effects"],deadline:"Brief now — ships Dec 2"},
-  {date:"Dec 4 → Jan 17",name:"Dubai Shopping Festival · 32nd ed",venue:"City-wide · Expo City + malls",market:"uae",month:"dec",why:"45-day retail window. Live commerce + creator-cart integrations convert hardest.",services:["Live Commerce","Creator Marketing","Platform Ad Solutions","PR Packages"],deadline:"Launch between Dec 4 - Dec 20"},
-  {date:"Dec 7-11",name:"GITEX Global 2026",venue:"DWTC + Expo City Dubai · 6,000+ exhibitors",market:"uae",month:"dec",why:"Booth, AI demo and interactive-screen window. GCC's largest tech stage.",services:["Digital Installations","Interactive Screens","Custom AI Tools","AI Agents","Projection Mapping"],deadline:"Build Nov 15 → ship Dec 7"},
+  {date:"Dec 4 → Jan 17",name:"Dubai Shopping Festival · 32nd ed",venue:"City-wide · Expo City + malls",market:"uae",month:"dec",why:"Live now · 45-day retail window. Live commerce + creator-cart integrations convert hardest.",services:["Live Commerce","Creator Marketing","Platform Ad Solutions","PR Packages"],deadline:"Running — launch before Dec 20 cutoff"},
+  {date:"Dec 7-11",name:"GITEX Global 2026",venue:"DWTC + Expo City Dubai · 6,000+ exhibitors",market:"uae",month:"dec",why:"Opens today. Booth, AI demo and interactive-screen window. GCC's largest tech stage.",services:["Digital Installations","Interactive Screens","Custom AI Tools","AI Agents","Projection Mapping"],deadline:"Live now · harvest case-studies through Dec 11"},
   {date:"Dec 9/12/16",name:"FIFA Intercontinental Cup",venue:"Jassim bin Hamad + Ahmad bin Ali · PSG final Dec 16",market:"qa",month:"dec",why:"Qatar sports-sponsor window. Live billboards, creator stack, PR seeding.",services:["OOH Billboards","Creator Marketing","AI Creative Content","PR Packages"],deadline:"Brief by Dec 1"},
   {date:"Dec 18",name:"Qatar National Day",venue:"Doha Corniche parade + brand window",market:"qa",month:"dec",why:"National identity rebrand window. Sponsor activations peak.",services:["Branding","OOH Billboards","Digital Installations","Projection Mapping"],deadline:"Lock Dec 1 for delivery"},
   {date:"Dec 20-30",name:"Noon Yellow Friday + White Friday",venue:"UAE + KSA retail",market:"uae",month:"dec",why:"GCC's biggest e-com week. Playable ads + live commerce peak conversion.",services:["Platform Ad Solutions","Live Commerce","Creator Marketing","UGC"],deadline:"Creatives Nov 25 → launch Dec 15"},
-  {date:"Dec 27, 28, 30",name:"Six Kings Slam",venue:"ANB Arena · Riyadh Season 7",market:"ksa",month:"dec",why:"Netflix-exclusive premium content. KSA creator spend at peak.",services:["Creator Marketing","AI Creative Content","Social AR Effects","Live Commerce"],deadline:"Brief by Dec 5"},
+  {date:"Dec 27, 28, 30",name:"Six Kings Slam",venue:"ANB Arena · Riyadh Season 7",market:"ksa",month:"dec",why:"Netflix-exclusive premium content. KSA creator spend at peak.",services:["Creator Marketing","AI Creative Content","Social AR Effects","Live Commerce"],deadline:"Last-chance brief — lock by Dec 15"},
   // JANUARY
   {date:"Jan 8-10",name:"1 Billion Followers Summit",venue:"Dubai",market:"uae",month:"jan",why:"Regional creator summit — PR packages + creator marketing booth.",services:["Creator Marketing","PR Packages","Social Media Management","Branding"],deadline:"Package Dec 15 for seeding"},
   {date:"Jan",name:"Riyadh Season 7 continues",venue:"Riyadh · Mar 2027 close",market:"ksa",month:"jan",why:"Projection mapping stages, AI content, creator continuity. 40% of GCC creator spend.",services:["Projection Mapping","Creator Marketing","AI Creative Content","Digital Installations"],deadline:"Rolling — book Dec/Jan slots"},
@@ -1460,7 +1465,7 @@ var PRIO_SERVICES=[
   {name:"Live Commerce",growth:38,viability:93,ai:"ai-powered",tam:380,windowBeat:"Noon Yellow Friday + DSF Dec 4 → Jan 17. $3.5B KSA live market +30% YoY. 60-day retail window live.",platforms:["meta","tiktok","snap"],pattern:"reframe",tier:"Retail · $20-50K/mo",cadence:"Burst — Dec 4 to Jan 17"},
   {name:"Custom AI Tools",growth:38,viability:96,ai:"ai-powered",tam:640,windowBeat:"Aramco $2.6B HUMAIN close + NIF $667M data centres. Every KSA brief now defaults to sovereign on-prem.",platforms:["linkedin","google","x"],pattern:"provocation",tier:"Enterprise · $25-80K/mo",cadence:"Low-vol · high-intent search"},
   {name:"Social AR Effects",growth:36,viability:92,ai:"ai-powered",tam:420,windowBeat:"Snap Lens+ paid $1M+ to 1,000 creators. YouTube Effect Maker globally live. Paid AR canvas unlocked.",platforms:["snap","tiktok","meta"],pattern:"proof",tier:"Brand launch · $8-18K/mo",cadence:"Per-launch sprints"},
-  {name:"Digital Installations",growth:40,viability:94,ai:"ai-powered",tam:320,windowBeat:"GITEX Dec 7-11 at Expo City Dubai (6,000 exhibitors) + Dubai Future Week Nov 18-21. Two live booth-build windows.",platforms:["linkedin","meta"],pattern:"proof",tier:"Event-based · $30-150K/project",cadence:"Event-triggered bursts"}
+  {name:"Digital Installations",growth:40,viability:94,ai:"ai-powered",tam:320,windowBeat:"GITEX Dec 7-11 at Expo City Dubai (6,000 exhibitors) opens today. Qatar National Day Dec 18 is the next booth-build window.",platforms:["linkedin","meta"],pattern:"proof",tier:"Event-based · $30-150K/project",cadence:"Event-triggered bursts"}
 ];
 function aiBoost(a){return a==="ai-powered"?1.0:a==="ai-resistant"?0.9:0.5;}
 function timingBoost(s){
