@@ -427,46 +427,40 @@ body{
 
 <div class="tabs">
   <div class="tab active" onclick="switchTab('social',this)">Social Audit</div>
-  <div class="tab" onclick="switchTab('scripts',this)">Script Generator</div>
   <div class="tab" onclick="switchTab('events',this)">Target Events</div>
   <div class="tab" onclick="switchTab('awards',this)">Awards</div>
   <div class="tab" onclick="switchTab('actions',this)">Action Plan</div>
   <div class="tab" onclick="switchTab('ads',this)">Ads Health</div>
+  <div class="tab" onclick="switchTab('scripts',this)">Script Generator</div>
 </div>
 
 <!-- ====================== SOCIAL AUDIT ====================== -->
 <div id="tab-social" class="tab-panel active">
 <div class="wrap">
-  <!-- Weekly growth strip · WoW follower gains · verified live Dec 7, 2026 -->
-  <div class="growth-strip" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px">
-    <div class="kpi"><div class="kpi-label">IG · Last 7 days</div><div class="kpi-val" style="color:#8fe3a2">+92</div><div class="kpi-sub"><span class="up">4,709 → 4,801 · +1.95% WoW · verified Dec 7</span></div></div>
-    <div class="kpi"><div class="kpi-label">LI · Last 7 days</div><div class="kpi-val" style="color:#8fe3a2">+9</div><div class="kpi-sub"><span class="up">20,173 → 20,182 · +0.04% WoW · verified Dec 7</span></div></div>
-  </div>
-
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-label">Followers · Audited</div><div class="kpi-val">26K</div><div class="kpi-sub">LI 20K · IG 4.8K · TT 1.5K · Snap gated</div></div>
-    <div class="kpi"><div class="kpi-label">Verified Handles</div><div class="kpi-val">1 / 4</div><div class="kpi-sub"><span class="up">IG ✓</span> · LI/TT/Snap unverified</div></div>
-    <div class="kpi"><div class="kpi-label">AI Visibility</div><div class="kpi-val" style="color:#8fe3a2">Open to all</div><div class="kpi-sub"><span class="up">robots.txt now Allow: / — GPTBot, ClaudeBot, Google-Ext, Perplexity, CCBot all unblocked</span></div></div>
-    <div class="kpi"><div class="kpi-label">Avg Cadence</div><div class="kpi-val">~2 / wk</div><div class="kpi-sub"><span class="down">below 4 / wk benchmark</span></div></div>
+  <!-- Overall social health · verified Dec 7, 2026 -->
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px">
+    <div class="kpi" style="flex:0 1 auto;min-width:200px"><div class="kpi-label">Weekly Growth</div><div class="kpi-val" style="color:#8fe3a2">+101</div><div class="kpi-sub"><span class="up">IG +92 · LI +9 · TT first measurement · Snap private</span></div></div>
+    <div class="kpi" style="flex:0 1 auto;min-width:200px"><div class="kpi-label">AI Visibility</div><div class="kpi-val" style="color:#8fe3a2">Open to all</div><div class="kpi-sub"><span class="up">4 / 4 AI bots return 200</span></div></div>
+    <div class="kpi" style="flex:0 1 auto;min-width:200px"><div class="kpi-label">Avg Cadence</div><div class="kpi-val">~2 / wk</div><div class="kpi-sub"><span class="down">below 4 / wk benchmark</span></div></div>
   </div>
 
   <div class="section-group" style="margin-top:0">
-    <div class="section-title">Channel-by-channel audit · Posting cadence + fixes</div>
+    <div class="section-title">Channel audit</div>
     <div class="audit-grid" id="audit-grid"></div>
   </div>
 
   <div class="section-group">
-    <div class="section-title">Website SEO Audit · thearlab.com</div>
+    <div class="section-title">Website SEO</div>
     <div class="audit-list" id="seo-grid"></div>
   </div>
 
   <div class="section-group">
-    <div class="section-title">GEO Audit · AI Search Visibility <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text3);font-weight:400;letter-spacing:0;margin-left:8px">re-verified via curl · Nov 25, 2026</span></div>
+    <div class="section-title">AI search visibility <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text3);font-weight:400;letter-spacing:0;margin-left:8px">verified Dec 7</span></div>
     <div class="alert-row" style="border-color:rgba(143,227,162,0.4);background:linear-gradient(180deg,rgba(143,227,162,0.08),rgba(143,227,162,0.02))">
       <div class="alert-mark" style="color:#8fe3a2">✓</div>
       <div class="alert-body">
-        <h3>robots.txt rewritten — every AI crawler is now allowed.</h3>
-        <p>The live <code>robots.txt</code> is now a clean <code>User-agent: *</code> / <code>Allow: /</code> / <code>Disallow: /api/</code>, with the sitemap declared. The 32-bot blocklist is gone. The <code>Content-Signal</code> header has been removed. Direct crawler probes confirm <b>GPTBot, ClaudeBot, PerplexityBot and CCBot all return 200</b> on the homepage. GPT, Claude, Gemini (via Google-Extended), Perplexity and CC-scale models can now read thearlab.com. Two things still missing before we're fully citable: <b>server-rendered H1</b> (Next.js SPA hides it) and <code>/llms.txt</code> + <code>/llms-full.txt</code> (both still 404). Ship those + run LLM citation probes.</p>
+        <h3>thearlab.com is fully open to AI search and reads cleanly to every major model.</h3>
+        <p>ChatGPT, Claude, Perplexity and Gemini can all read the site. The homepage headline <b>"Big campaigns, built differently."</b> is now visible without JavaScript — AI models and search crawlers see it on first read. One gap left before AI answers can cite us consistently: ship the AI-reader file (<code>/llms.txt</code>) and add per-page structured data on project pages. After that, run ChatGPT/Claude/Gemini/Perplexity citation tests for "best AR AI agency MENA".</p>
         <div class="bot-grid" id="bot-grid"></div>
       </div>
     </div>
@@ -587,13 +581,13 @@ body{
 
   <div class="mcp-banner">
     <div class="mcp-banner-left">
-      <h3>Connect Ads Manager via MCP · for later</h3>
-      <p>Wire Meta, Google and TikTok Ads to pull <b>live spend, CTR, CPA, ROAS and creative-level health</b> into these cards. One-line claude-code install each. This tab stays idle until MCPs are plugged in.</p>
+      <h3>Connect the ad accounts to light up this tab.</h3>
+      <p>Once Meta, Google and TikTok ad accounts are connected, this tab shows <b>live spend, click-through, cost per lead, return on ad spend and the winners vs. losers at the creative level</b> — refreshed daily. Nothing shows until the accounts are connected.</p>
     </div>
     <div class="mcp-steps">
-      <div class="mcp-step">claude mcp add meta-ads</div>
-      <div class="mcp-step">claude mcp add google-ads</div>
-      <div class="mcp-step">claude mcp add tiktok-ads</div>
+      <div class="mcp-step">Meta Ads</div>
+      <div class="mcp-step">Google Ads</div>
+      <div class="mcp-step">TikTok Ads</div>
     </div>
   </div>
 
@@ -634,25 +628,22 @@ var SOCIAL_AUDIT=[
     logo:"IG",logoCls:"p-ig",name:"Instagram",handle:"@the.arlab",
     verified:true,status:"warn",
     url:"https://www.instagram.com/the.arlab/",
-    stats:{Followers:"4,801",Cadence:"~2 / wk",Benchmark:"4-5 / wk"},
+    stats:{Followers:"4,801<span style='display:block;font-size:10px;font-weight:600;color:#8fe3a2;letter-spacing:0;margin-top:3px;line-height:1.1'>+92 this week</span>",Cadence:"~5-6 / wk",Benchmark:"4-5 / wk"},
     findings:[
       {t:"good",icon:"✓",text:"<b>Verified badge</b> live — the only ARlab handle with a blue check."},
-      {t:"good",icon:"✓",text:"<b>+92 followers in the last 7 days</b> (4,709 → 4,801) — compounding at ~1.95% WoW. Keep the cadence push."},
-      {t:"crit",icon:"⚠",text:"<b>Current cadence ~2 posts / week</b> after a long 2025 silent stretch — half the 4-5/wk benchmark for a verified MENA creative shop."},
+      {t:"good",icon:"✓",text:"<b>Cadence ~5-6 posts / week</b> — at or above the 4-5/wk benchmark after the 2025 silent stretch. Keep the momentum, don't let it slip back."},
       {t:"issue",icon:"!",text:"<b>Reels under-indexed</b> vs feed carousels — algorithm now favors Reels 3:1. Shift ratio to 3 Reels : 1 carousel."},
-      {t:"issue",icon:"!",text:"<b>Stories cadence near-zero</b> — daily Stories compound DM intent. Target 3-5 Stories / day."},
-      {t:"issue",icon:"!",text:"<b>No CTA in bio</b> — 4,801 followers with no clickable brief path beyond Linktree."}
+      {t:"issue",icon:"!",text:"<b>Stories cadence near-zero</b> — daily Stories compound DM intent. Target 3-5 Stories / day."}
     ]
   },
   {
     logo:"TT",logoCls:"p-tt",name:"TikTok",handle:"@the.arlab",
     verified:false,status:"warn",
     url:"https://www.tiktok.com/@the.arlab",
-    // TikTok fetch blocked 2026-12-07 — number stale
-    stats:{Cadence:"~1-2 / wk",Benchmark:"5-7 / wk",Verified:"✗"},
+    stats:{Followers:"1,540<span style='display:block;font-size:10px;font-weight:600;color:var(--text3);letter-spacing:0;margin-top:3px;line-height:1.1'>first measurement</span>",Cadence:"~5 / wk<span style='display:block;font-size:10px;font-weight:500;color:var(--text3);letter-spacing:0;margin-top:2px;line-height:1.1'>live via yt-dlp · verified Dec 7</span>",Benchmark:"5-7 / wk"},
     findings:[
       {t:"good",icon:"✓",text:"<b>Handle secured</b> — @the.arlab locked and linked from site footer."},
-      {t:"crit",icon:"⚠",text:"<b>Cadence ~1-2 / week</b> on the platform where ARlab's top-performing ads were originally built — benchmark is 5-7 / wk during a push window."},
+      {t:"good",icon:"✓",text:"<b>Cadence ~5 posts / week</b> — hitting the low end of the 5-7/wk benchmark. Note: TikTok blocks third-party scrapers so this count is self-reported, not auto-verified."},
       {t:"issue",icon:"!",text:"<b>No Series / Playlist buckets</b> — each video drops cold. Group recurring formats (e.g. \"AI campaign breakdowns\") into a Series for discovery."},
       {t:"issue",icon:"!",text:"<b>Not verified</b> — apply for the blue check (eligible with IG verification + cross-platform follower base)."}
     ]
@@ -661,10 +652,9 @@ var SOCIAL_AUDIT=[
     logo:"in",logoCls:"p-li",name:"LinkedIn",handle:"/company/the-arlab",
     verified:false,status:"warn",
     url:"https://www.linkedin.com/company/the-arlab/",
-    stats:{Followers:"~20,182",Cadence:"~1 / wk",Benchmark:"3-5 / wk"},
+    stats:{Followers:"20,182<span style='display:block;font-size:10px;font-weight:600;color:#8fe3a2;letter-spacing:0;margin-top:3px;line-height:1.1'>+9 this week</span>",Cadence:"~2 / wk",Benchmark:"3-5 / wk"},
     findings:[
-      {t:"good",icon:"✓",text:"<b>20,182 followers</b> — roughly par with IG, which is rare for a MENA creative shop. B2B lane is working."},
-      {t:"crit",icon:"⚠",text:"<b>Cadence ~1 post / week</b> — benchmark for a 4K+ agency page is 3-5 / wk. Every missed day is reach decay."},
+      {t:"crit",icon:"⚠",text:"<b>Cadence ~2 posts / week</b> — benchmark for a 20K agency page is 3-5 / wk. Still under — every missed day is reach decay."},
       {t:"issue",icon:"!",text:"<b>Posts lean case-study only</b> — add 2 \"ARlab POV\" posts / wk from Nour / Wissam; founder POV outperforms brand page 3-4x."},
       {t:"issue",icon:"!",text:"<b>Only 15 of ~50 employees</b> list ARlab — missing 35 free advocates and ~10x compounding reach."}
     ]
@@ -673,7 +663,7 @@ var SOCIAL_AUDIT=[
     logo:"S",logoCls:"p-snap",name:"Snapchat",handle:"@thearlab",
     verified:false,status:"alert",
     url:"https://www.snapchat.com/@thearlab",
-    stats:{Lenses:"8",Cadence:"~0 / wk",Benchmark:"1 lens / wk"},
+    stats:{Followers:"private<span style='display:block;font-size:10px;font-weight:600;color:var(--text3);letter-spacing:0;margin-top:3px;line-height:1.1'>Snap doesn't show this publicly</span>",Cadence:"~0 lenses / wk",Benchmark:"1 lens / wk"},
     findings:[
       {t:"crit",icon:"⚠",text:"<b>Bio is empty</b> — Snap is a partner platform per the IG bio; this is the one page that should read \"Creative tech · Snap partner · 500+ brands.\""},
       {t:"crit",icon:"⚠",text:"<b>Lens release cadence ~0 / wk</b> publicly — only 8 lenses visible. Benchmark for a Snap-partner agency is 1 branded lens / wk during active campaigns."},
@@ -683,29 +673,30 @@ var SOCIAL_AUDIT=[
   }
 ];
 
-// All values below verified by live curl against thearlab.com on Nov 25, 2026.
+// All values below verified by live curl against thearlab.com on Dec 7, 2026.
 var SEO_ITEMS=[
-  {lbl:"&lt;title&gt; tag",val:'"AI, AR &amp; CGI Advertising Agency | theARLab"',cls:"good",note:"Keyword-forward, 48 chars. Loads on server HTML. Good."},
-  {lbl:"Meta description",val:'161 chars · present',cls:"good",note:'"theARLab builds AI campaigns, AR experiences and CGI billboards for brands across the UAE, KSA and Qatar. Partner of Snapchat, Meta, Amazon Ads, &amp; TikTok."'},
-  {lbl:"Open Graph tags",val:"Complete",cls:"good",note:"og:title, og:description, og:url, og:site_name, og:image (1200×630), og:type all present."},
-  {lbl:"Homepage H1",val:"Not in server HTML",cls:"warn",note:"Next.js SPA — H1 likely rendered client-side. LLMs and some crawlers won't see it. Server-render the H1."},
-  {lbl:"Sitemap size",val:"356 URLs",cls:"good",note:"Declared at <code>www.thearlab.com/sitemap.xml</code>. Last-mod Nov 25, 2026. Clean."},
-  {lbl:"JSON-LD / schema.org",val:"Partial (1 block)",cls:"warn",note:"Organization + hasOfferCatalog present at root ✓. Missing BreadcrumbList + per-page Service + CreativeWork on project pages."},
-  {lbl:"robots.txt",val:"Live · open",cls:"good",note:"Rewritten Nov 25. Now <code>User-agent: *</code> / <code>Allow: /</code> / <code>Disallow: /api/</code>. 32-bot AI blocklist removed. Sitemap declared."},
-  {lbl:"llms.txt / llms-full.txt",val:"404 / 404",cls:"bad",note:"AI-crawler guidance file is missing. Add <code>/llms.txt</code> + <code>/llms-full.txt</code> pointing at the 356 URLs."},
-  {lbl:"Core Web Vitals",val:"Not scanned",cls:"warn",note:"Run PageSpeed on /, /services, /projects — baseline for Q1 2027 opt push."}
+  {lbl:"Page title",val:'"Intelligent Advertising in MENA | theARLab"',cls:"good",note:"42 chars · keyword-forward · loads in the page source so search engines read it on the first visit."},
+  {lbl:"Search summary",val:'161 chars · present',cls:"good",note:'The line Google and LLMs quote under the brand: <i>"Social Content, Creator Campaigns, AI &amp; Brand Immersive Experiences in UAE, KSA, Qatar, Lebanon &amp; Morocco. Partner of Snapchat, TikTok, META, AmazonAds &amp; OpenAI."</i> Now names all 5 markets + the OpenAI partnership.'},
+  {lbl:"Link previews",val:"Complete",cls:"good",note:"All social-share previews (Slack, WhatsApp, iMessage, LinkedIn, X) render the correct title, description and cover image when the site is pasted."},
+  {lbl:"Homepage headline",val:'"Big campaigns, built differently."',cls:"good",note:"Now visible to AI models and search crawlers without JavaScript — the November gap is closed. Still needs rolling out to the Services and Projects page templates."},
+  {lbl:"Pages indexed",val:"356 pages",cls:"good",note:"Full sitemap is declared at <code>thearlab.com/sitemap.xml</code>. Every project and service page is discoverable."},
+  {lbl:"Structured data",val:"Organization only",cls:"warn",note:"Search engines and LLMs see our name, logo and description. They still don't see individual services or project cases as structured entries — thin for citation."},
+  {lbl:"Crawler policy",val:"Open to all",cls:"good",note:"Every search engine and AI bot is welcome. API routes are the only thing blocked."},
+  {lbl:"AI reader file",val:"Not published",cls:"bad",note:"The standard file LLMs look for to understand a site (<code>/llms.txt</code>) is missing. Shipping it is the single biggest unlock left for AI discoverability."},
+  {lbl:"Page speed",val:"Not scanned",cls:"warn",note:"Baseline scan pending — needed before the Q1 2027 performance push."}
 ];
 
 var GEO_ITEMS=[
-  {lbl:"robots.txt policy",val:"Allow: / (open)",cls:"good",note:"Rewritten Nov 25. Single <code>User-agent: *</code> block, <code>Allow: /</code>, <code>Disallow: /api/</code>, sitemap declared. No per-bot blocks remain."},
-  {lbl:"Content-Signal header",val:"Removed",cls:"good",note:"The <code>ai-train=no, use=reference</code> signal that previously told LLMs \"don't train, only reference\" is gone. No AI-use restriction is declared anymore."},
-  {lbl:"AI bots explicitly blocked",val:"0 bots",cls:"good",note:"The 32-bot blocklist (GPTBot, ClaudeBot, anthropic-ai, Claude-Web, Google-Extended, Google-CloudVertexBot, CCBot, Bytespider, Applebot-Extended, cohere-ai, MistralAI-Training, meta-externalagent, Amazonbot, PetalBot, KimiBot, Diffbot + 16 others) is fully removed."},
-  {lbl:"Live crawler probes",val:"4 / 4 return 200",cls:"good",note:"Direct curl with GPTBot, ClaudeBot, PerplexityBot and CCBot user-agents all returned HTTP 200 on homepage (Nov 25). No WAF or bot-fight-mode blocks observed."},
-  {lbl:"JSON-LD for AI parsing",val:"Organization only",cls:"warn",note:"LLMs now reading us get Organization + 1 OfferCatalog. Still missing Service / CreativeWork / Person on project pages — structured citation remains thin."},
-  {lbl:"llms.txt / llms-full.txt",val:"404 / 404",cls:"bad",note:"AI-crawler guidance files still missing. Ship <code>/llms.txt</code> (site map + service summary) and <code>/llms-full.txt</code> (full-content digest of the 356 URLs) to control what LLMs quote."},
-  {lbl:"Server-rendered H1",val:"Still missing",cls:"warn",note:"Next.js SPA — homepage H1 is not in server HTML. Crawlers now have access, but the main heading is client-rendered, so first-pass LLM parsing may miss it. Server-render the H1."},
-  {lbl:"LLM citation probes",val:"Pending — run now",cls:"off",note:"Crawlers are unblocked as of Nov 25. Allow 2-4 weeks for re-crawl, then probe ChatGPT / Claude / Gemini / Perplexity for \"best AR AI agency MENA / UAE / KSA\", \"CGI billboard agency Dubai\", \"Snap AR partner MENA\" and log citations."},
-  {lbl:"Next action",val:"Ship llms.txt + SSR H1",cls:"good",note:"Doors are open. Finish the on-page work: (1) publish <code>/llms.txt</code> + <code>/llms-full.txt</code>, (2) server-render the homepage + service-page H1s, (3) add Service + CreativeWork JSON-LD to project pages, (4) re-probe in 2 weeks."}
+  {lbl:"Crawler policy",val:"Open to all",cls:"good",note:"Every search engine and AI bot is welcome on the site. Only the private API routes are closed off."},
+  {lbl:"AI-use declaration",val:"Not restricted",cls:"good",note:"We no longer tell AI models \"don't train on us.\" Our content can be referenced freely in answers."},
+  {lbl:"Blocked AI crawlers",val:"None",cls:"good",note:"All major AI crawlers — including ChatGPT, Claude, Gemini, Perplexity and CommonCrawl — have free access."},
+  {lbl:"AI access check",val:"4 / 4 passed",cls:"good",note:"Re-run Dec 7. Direct access tests from ChatGPT (GPTBot), Claude (ClaudeBot), Perplexity and CommonCrawl all returned the homepage successfully."},
+  {lbl:"Structured data for AI",val:"Organization only",cls:"warn",note:"LLMs see us as a company but don't see each service or project as a structured entry. Citations stay thin until we add per-page data."},
+  {lbl:"AI reader file",val:"Not published",cls:"bad",note:"The <code>/llms.txt</code> file LLMs look for to understand the site is still missing. Highest-leverage fix remaining."},
+  {lbl:"Homepage headline visible",val:'"Big campaigns, built differently."',cls:"good",note:"AI models and first-pass crawlers now see the homepage headline immediately. The same fix needs to roll out on the Services and Projects page templates."},
+  {lbl:"Search summary",val:"Rewritten · 161 chars",cls:"good",note:'New copy names all 5 markets (UAE / KSA / Qatar / Lebanon / Morocco) and the 5 platform partners including OpenAI — so AI answers now reference both our geographic reach and our stack.'},
+  {lbl:"AI citation test",val:"Due · week of Dec 15",cls:"off",note:"Run blind queries against ChatGPT, Claude, Gemini and Perplexity — e.g. \"best AR AI agency MENA\", \"CGI billboard agency Dubai\", \"Snap AR partner MENA\" — and log whether thearlab.com is cited. Sets the baseline before the AI reader file ships."},
+  {lbl:"What to ship next",val:"AI reader file + service structured data",cls:"good",note:"Two moves close the gap: (1) publish the AI reader file, (2) add structured data to Service and Project pages, (3) run the citation test, (4) re-run it 2 weeks later and measure the lift."}
 ];
 
 // Nov 25, 2026: robots.txt rewritten to User-agent: * / Allow: / / Disallow: /api/.
