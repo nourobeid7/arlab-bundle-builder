@@ -68,6 +68,9 @@ body{
 .p-logo{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;flex-shrink:0}
 .p-ig{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);color:#fff}
 .p-tt{background:#000;color:#fff;border:1px solid rgba(255,255,255,0.3)}
+.p-logo svg{width:60%;height:60%;display:block}
+.p-ig-ai{background:linear-gradient(135deg,#8fe3a2,#b8aef5,#dd2a7b);color:#fff;position:relative}
+.p-ig-ai::after{content:"AI";position:absolute;right:-4px;bottom:-4px;background:#111;color:#8fe3a2;font-size:8px;font-weight:800;padding:1px 4px;border-radius:6px;border:1px solid rgba(143,227,162,0.5);letter-spacing:-.4px}
 .p-li{background:#0a66c2;color:#fff}
 .p-x{background:#000;color:#fff;border:1px solid rgba(255,255,255,0.3)}
 .p-yt{background:#ff0000;color:#fff}
@@ -119,6 +122,13 @@ body{
 .gen-shell{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}
 @media(max-width:1100px){.gen-shell{grid-template-columns:1fr}}
 .gen-side{padding:18px;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,0.055),rgba(255,255,255,0.012));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.1);box-shadow:inset 0 1px 0 rgba(255,255,255,0.14);position:sticky;top:112px}
+.gen-subtabs{display:inline-flex;gap:3px;padding:3px;background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:10px;margin-bottom:14px}
+.gen-subtab{padding:7px 14px;border-radius:7px;font-family:'Space Grotesk',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);cursor:pointer;transition:all .15s;user-select:none}
+.gen-subtab:hover{color:var(--text2)}
+.gen-subtab.on{background:linear-gradient(135deg,#b8aef5,#5adab0);color:#0a0a0a}
+.gen-pane{display:flex;flex-direction:column;gap:10px}
+.gen-row{display:flex;gap:8px;flex-wrap:wrap}
+.gen-row .gen-select{flex:1;min-width:150px}
 .gen-label{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin:12px 0 6px}
 .gen-label:first-child{margin-top:0}
 .gen-select{width:100%;padding:10px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:12px;font-family:'DM Sans',sans-serif;outline:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23999' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;cursor:pointer}
@@ -175,6 +185,32 @@ body{
 .script-foot{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .copy-btn{padding:7px 12px;border-radius:9px;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--text2);font-size:11px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s}
 .copy-btn:hover{border-color:var(--border2);color:var(--text);background:rgba(255,255,255,0.08)}
+
+/* Prompt output — plain scrollable text + single action button */
+.prompt-pre{margin:0;padding:16px 18px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:1.6;color:#dcdcdc;white-space:pre-wrap;word-wrap:break-word;max-height:480px;overflow-y:auto;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.08);border-radius:10px}
+.prompt-pre::-webkit-scrollbar{width:7px}.prompt-pre::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:999px}
+.gen-run{margin-top:10px;padding:11px 18px;border-radius:9px;background:rgba(255,255,255,0.06);border:1px solid var(--border);color:var(--text);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:12px;letter-spacing:.04em;cursor:pointer;transition:all .15s}
+.gen-run:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.22)}
+.gen-textarea{width:100%;padding:11px 13px;border-radius:10px;background:rgba(0,0,0,0.3);border:1px solid var(--border);color:var(--text);font-family:'DM Sans',sans-serif;font-size:12.5px;line-height:1.55;outline:none;resize:vertical;min-height:88px;transition:border-color .15s;box-sizing:border-box}
+.gen-textarea:focus{border-color:rgba(184,174,245,0.45)}
+.gen-textarea::placeholder{color:var(--text3)}
+.gen-toggle-row{display:flex;flex-wrap:wrap;gap:6px}
+.gen-toggle{padding:6px 11px;border-radius:999px;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text2);font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer;transition:all .15s}
+.gen-toggle:hover{background:rgba(255,255,255,0.08);color:var(--text)}
+.gen-toggle.on{background:linear-gradient(135deg,rgba(184,174,245,0.2),rgba(90,218,176,0.14));border-color:rgba(184,174,245,0.5);color:#fff}
+
+/* ARlab presence overview — Social Audit header */
+.presence-hero{padding:16px 18px;border-radius:14px;background:rgba(255,255,255,0.025);border:1px solid var(--border);margin-bottom:20px}
+.presence-hero-top{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.presence-hero-eyebrow{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text3)}
+.presence-chips{display:flex;flex-wrap:wrap;gap:6px}
+.p-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 8px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border);color:var(--text2);font-family:'DM Sans',sans-serif;font-size:11px;text-decoration:none;transition:all .15s;line-height:1.2}
+.p-chip:hover{background:rgba(255,255,255,0.065);border-color:rgba(255,255,255,0.18);color:var(--text)}
+.p-chip-logo{width:18px;height:18px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:700;letter-spacing:-.3px;flex-shrink:0;background:rgba(255,255,255,0.06);color:var(--text2);border:1px solid rgba(255,255,255,0.1)}
+.p-chip-logo svg{width:70%;height:70%;display:block}
+.p-chip-logo.tt{background:#000;border-color:rgba(255,255,255,0.18)}
+.p-chip-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:11px;color:var(--text)}
+.p-chip-handle{color:var(--text3);font-size:10.5px}
 
 .refs-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
 @media(max-width:900px){.refs-row{grid-template-columns:repeat(2,1fr)}}
@@ -417,11 +453,7 @@ body{
 <div class="header">
   <div><h1>Marketing Dashboard</h1></div>
   <div class="header-right">
-    <div class="ops-pill">Marketing Ops</div>
-    <span class="date-label" id="today-label">Week of December 7, 2026</span>
-    <span class="date-label" id="last-refresh-label">Last refresh: Dec 14, 2026</span>
-    <div class="arlab-badge">ARlab</div>
-    <a href="./index.html" class="arlab-badge" style="color:#b8aef5;text-decoration:none;border-color:rgba(184,174,245,0.3)">↩ Intelligence Dashboard</a>
+    <span class="date-label" id="last-refresh-label">Last refresh: Dec 15, 2026</span>
   </div>
 </div>
 
@@ -431,15 +463,24 @@ body{
   <div class="tab" onclick="switchTab('awards',this)">Awards</div>
   <div class="tab" onclick="switchTab('actions',this)">Action Plan</div>
   <div class="tab" onclick="switchTab('ads',this)">Ads Health</div>
-  <div class="tab" onclick="switchTab('scripts',this)">Script Generator</div>
+  <div class="tab" onclick="switchTab('scripts',this)">Content Generator</div>
 </div>
 
 <!-- ====================== SOCIAL AUDIT ====================== -->
 <div id="tab-social" class="tab-panel active">
 <div class="wrap">
+
+  <!-- ARlab presence overview -->
+  <div class="presence-hero">
+    <div class="presence-hero-top">
+      <div class="presence-hero-eyebrow">ARlab presence</div>
+    </div>
+    <div class="presence-chips" id="presence-chips"></div>
+  </div>
+
   <!-- Overall social health · verified Dec 7, 2026 -->
   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px">
-    <div class="kpi" style="flex:0 1 auto;min-width:200px"><div class="kpi-label">Weekly Growth</div><div class="kpi-val" style="color:#8fe3a2">+78</div><div class="kpi-sub"><span class="up">IG +66 · LI +13 · TT −1 · Snap private</span></div></div>
+    <div class="kpi" style="flex:0 1 auto;min-width:200px"><div class="kpi-label">Weekly Growth</div><div class="kpi-val" style="color:#8fe3a2">+82</div><div class="kpi-sub"><span class="up">IG +65 · LI +18 · TT −1 · Snap private</span></div></div>
     <div class="kpi" style="flex:0 1 auto;min-width:200px"><div class="kpi-label">AI Visibility</div><div class="kpi-val" style="color:#8fe3a2">Open to all</div><div class="kpi-sub"><span class="up">4 / 4 AI bots return 200</span></div></div>
     <div class="kpi" style="flex:0 1 auto;min-width:200px"><div class="kpi-label">Avg Cadence</div><div class="kpi-val">~2 / wk</div><div class="kpi-sub"><span class="down">below 4 / wk benchmark</span></div></div>
   </div>
@@ -477,38 +518,52 @@ body{
   </div>
 
   <div class="section-group">
-    <div class="section-title">Generate Ad Script</div>
-    <div class="gen-shell">
-      <div class="gen-side">
-        <div class="gen-label">Service</div>
+    <div class="gen-subtabs">
+      <div class="gen-subtab on" data-gen="script">Ad script</div>
+      <div class="gen-subtab" data-gen="li">LinkedIn post</div>
+    </div>
+
+    <div id="gen-pane-script" class="gen-pane">
+      <div class="gen-row">
         <select id="gen-service" class="gen-select"></select>
-
-        <div class="gen-label">Pattern</div>
-        <div class="gen-pattern-list" id="gen-pattern-list"></div>
-
-        <div class="gen-label">Length</div>
-        <select id="gen-length" class="gen-select">
-          <option value="10">~10s — provocation (TikTok cold)</option>
-          <option value="16" selected>~16s — proof-stat (balanced)</option>
-          <option value="20">~20s — pain + reveal (Reels, LinkedIn)</option>
-          <option value="22">~22s — reframe (educate)</option>
-        </select>
-
-        <div class="gen-label">Market Angle</div>
+        <select id="gen-pattern" class="gen-select"></select>
         <select id="gen-market" class="gen-select">
-          <option value="generic">Generic / global</option>
-          <option value="uae">UAE · Eid Al Etihad + GITEX + DSF</option>
-          <option value="ksa">KSA · Riyadh Season + HUMAIN</option>
-          <option value="ma">Morocco · 2030 WC + FIFM</option>
-          <option value="qa">Qatar · National Day + Media City</option>
+          <option value="generic">Global</option>
+          <option value="uae">UAE</option>
+          <option value="ksa">KSA</option>
+          <option value="ma">Morocco</option>
+          <option value="qa">Qatar</option>
         </select>
-
-        <button class="gen-btn" onclick="generateScript()">Generate 2 variants</button>
       </div>
+      <textarea id="gen-extra" class="gen-textarea" placeholder="Notes · English only · open on the stat · for Visit Qatar · 10s hard · no Arabic dub" oninput="generateScript()"></textarea>
+      <div id="gen-main"></div>
+    </div>
 
-      <div class="gen-main" id="gen-main">
-        <div class="empty">Pick a service and pattern, then hit <b>Generate</b>.</div>
+    <div id="gen-pane-li" class="gen-pane" style="display:none">
+      <div class="gen-row">
+        <select id="li-angle" class="gen-select">
+          <option value="case">Case study</option>
+          <option value="hot-take" selected>Hot take</option>
+          <option value="reaction">News reaction</option>
+          <option value="thought">Thought leadership</option>
+          <option value="bts">Behind-the-scenes</option>
+          <option value="announce">Announcement</option>
+        </select>
+        <select id="li-length" class="gen-select">
+          <option value="short">Short · 40-80w</option>
+          <option value="medium" selected>Medium · 80-150w</option>
+          <option value="long">Long · 150-250w</option>
+        </select>
+        <select id="li-cta" class="gen-select">
+          <option value="question">Question close</option>
+          <option value="reframe" selected>Reframe close</option>
+          <option value="thanks">Partnership thanks</option>
+          <option value="coined">Coined framing</option>
+          <option value="none">No close</option>
+        </select>
       </div>
+      <textarea id="li-topic" class="gen-textarea" placeholder="Topic — name the client, campaign, launch, news headline, stat or moment. Specifics beat vague."></textarea>
+      <div id="li-main"></div>
     </div>
   </div>
 </div>
@@ -621,60 +676,69 @@ var SERVICES=[
 ];
 
 // ============================================================
-// SOCIAL AUDIT — verified Dec 14, 2026 from thearlab.com footer + public profiles
+// SOCIAL AUDIT — verified Dec 15, 2026 from thearlab.com footer + public profiles
 // ============================================================
+var TIKTOK_SVG='<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.92a8.16 8.16 0 0 0 4.77 1.52V6.99a4.85 4.85 0 0 1-1.84-.3z" fill="#fff"/></svg>';
+
 var SOCIAL_AUDIT=[
   {
     logo:"IG",logoCls:"p-ig",name:"Instagram",handle:"@the.arlab",
     verified:true,status:"warn",
     url:"https://www.instagram.com/the.arlab/",
-    stats:{Followers:"4,867<span style='display:block;font-size:10px;font-weight:600;color:#8fe3a2;letter-spacing:0;margin-top:3px;line-height:1.1'>+66 this week</span>",Cadence:"~5-6 / wk",Benchmark:"4-5 / wk"},
+    stats:{Followers:"4,869<span style='display:block;font-size:10px;font-weight:600;color:#8fe3a2;letter-spacing:0;margin-top:3px;line-height:1.1'>+65 this week</span>",Cadence:"~5-6 / wk",Benchmark:"4-5 / wk"},
     findings:[
-      {t:"good",icon:"✓",text:"<b>Verified badge</b> live — the only ARlab handle with a blue check."},
-      {t:"good",icon:"✓",text:"<b>Cadence ~5-6 posts / week</b> — at or above the 4-5/wk benchmark after the 2025 silent stretch. Keep the momentum, don't let it slip back."},
-      {t:"issue",icon:"!",text:"<b>Reels under-indexed</b> vs feed carousels — algorithm now favors Reels 3:1. Shift ratio to 3 Reels : 1 carousel."},
-      {t:"issue",icon:"!",text:"<b>Stories cadence near-zero</b> — daily Stories compound DM intent. Target 3-5 Stories / day."}
+      {t:"good",icon:"✓",text:"<b>Bio updated</b> — fresh positioning live in profile."},
+      {t:"good",icon:"✓",text:"<b>Verified badge</b> live — only ARlab handle with a blue check."},
+      {t:"issue",icon:"!",text:"<b>Reels under-indexed</b> vs carousels. Shift to 3 Reels : 1 carousel."}
     ]
   },
   {
-    logo:"TT",logoCls:"p-tt",name:"TikTok",handle:"@the.arlab",
+    logo:"AI",logoCls:"p-ig-ai",name:"Instagram · AI Lab",handle:"@theailab__",
+    verified:false,status:"warn",
+    url:"https://www.instagram.com/theailab__/",
+    stats:{Followers:"591",Cadence:"active",Benchmark:"3-4 / wk"},
+    findings:[
+      {t:"good",icon:"✓",text:"<b>Bio lands</b> — \"We break AI so you don't have to\" — sharp positioning for the lab arm."},
+      {t:"good",icon:"✓",text:"<b>591 followers</b> — real audience on the AI handle, not a placeholder account."},
+      {t:"issue",icon:"!",text:"<b>Cross-link from @the.arlab bio</b> — funnel the 4.8K main audience into the AI Lab feed."}
+    ]
+  },
+  {
+    logoSvg:TIKTOK_SVG,logoCls:"p-tt",name:"TikTok",handle:"@the.arlab",
     verified:false,status:"warn",
     url:"https://www.tiktok.com/@the.arlab",
-    // TikTok fetch blocked 2026-12-14 — number stale
-    stats:{Followers:"1,539<span style='display:block;font-size:10px;font-weight:600;color:#f0948a;letter-spacing:0;margin-top:3px;line-height:1.1'>−1 this week</span>",Cadence:"~4 / wk<span style='display:block;font-size:10px;font-weight:500;color:var(--text3);letter-spacing:0;margin-top:2px;line-height:1.1'>live via yt-dlp · verified Dec 14</span>",Benchmark:"5-7 / wk"},
+    stats:{Followers:"1,538<span style='display:block;font-size:10px;font-weight:600;color:#f0948a;letter-spacing:0;margin-top:3px;line-height:1.1'>−1 this week</span>",Cadence:"~4 / wk<span style='display:block;font-size:10px;font-weight:500;color:var(--text3);letter-spacing:0;margin-top:2px;line-height:1.1'>live via yt-dlp · verified Dec 15</span>",Benchmark:"5-7 / wk"},
     findings:[
-      {t:"good",icon:"✓",text:"<b>Handle secured</b> — @the.arlab locked and linked from site footer."},
-      {t:"good",icon:"✓",text:"<b>Cadence ~5 posts / week</b> — hitting the low end of the 5-7/wk benchmark. Note: TikTok blocks third-party scrapers so this count is self-reported, not auto-verified."},
-      {t:"issue",icon:"!",text:"<b>No Series / Playlist buckets</b> — each video drops cold. Group recurring formats (e.g. \"AI campaign breakdowns\") into a Series for discovery."},
-      {t:"issue",icon:"!",text:"<b>Not verified</b> — apply for the blue check (eligible with IG verification + cross-platform follower base)."}
+      {t:"good",icon:"✓",text:"<b>Bio updated</b> — fresh positioning live in profile."},
+      {t:"good",icon:"✓",text:"<b>Handle secured</b> — @the.arlab linked from site footer."},
+      {t:"issue",icon:"!",text:"<b>Not verified</b> — apply for the blue check."}
     ]
   },
   {
     logo:"in",logoCls:"p-li",name:"LinkedIn",handle:"/company/the-arlab",
     verified:false,status:"warn",
     url:"https://www.linkedin.com/company/the-arlab/",
-    stats:{Followers:"20,195<span style='display:block;font-size:10px;font-weight:600;color:#8fe3a2;letter-spacing:0;margin-top:3px;line-height:1.1'>+13 this week</span>",Cadence:"~2 / wk",Benchmark:"3-5 / wk"},
+    stats:{Followers:"20,199<span style='display:block;font-size:10px;font-weight:600;color:#8fe3a2;letter-spacing:0;margin-top:3px;line-height:1.1'>+18 this week</span>",Cadence:"~2 / wk",Benchmark:"3-5 / wk"},
     findings:[
-      {t:"crit",icon:"⚠",text:"<b>Cadence ~2 posts / week</b> — benchmark for a 20K agency page is 3-5 / wk. Still under — every missed day is reach decay."},
-      {t:"issue",icon:"!",text:"<b>Posts lean case-study only</b> — add 2 \"ARlab POV\" posts / wk from Nour / Wissam; founder POV outperforms brand page 3-4x."},
-      {t:"issue",icon:"!",text:"<b>Only 15 of ~50 employees</b> list ARlab — missing 35 free advocates and ~10x compounding reach."}
+      {t:"crit",icon:"⚠",text:"<b>Cadence ~2 / wk</b> — benchmark is 3-5 / wk for a 20K page."},
+      {t:"issue",icon:"!",text:"<b>Add founder POV posts</b> — outperforms brand page 3-4x."},
+      {t:"issue",icon:"!",text:"<b>Only 15 / ~50 employees</b> list ARlab — missing free advocates."}
     ]
   },
   {
     logo:"S",logoCls:"p-snap",name:"Snapchat",handle:"@thearlab",
     verified:false,status:"alert",
     url:"https://www.snapchat.com/@thearlab",
-    stats:{Followers:"private<span style='display:block;font-size:10px;font-weight:600;color:var(--text3);letter-spacing:0;margin-top:3px;line-height:1.1'>Snap doesn't show this publicly</span>",Cadence:"~0 lenses / wk",Benchmark:"1 lens / wk"},
+    stats:{Followers:"private",Cadence:"~0 lenses / wk",Benchmark:"1 lens / wk"},
     findings:[
-      {t:"crit",icon:"⚠",text:"<b>Bio is empty</b> — Snap is a partner platform per the IG bio; this is the one page that should read \"Creative tech · Snap partner · 500+ brands.\""},
-      {t:"crit",icon:"⚠",text:"<b>Lens release cadence ~0 / wk</b> publicly — only 8 lenses visible. Benchmark for a Snap-partner agency is 1 branded lens / wk during active campaigns."},
-      {t:"crit",icon:"⚠",text:"<b>Not Lens Studio verified</b> — blocks eligibility for Lens+ paid distribution ($1M fund to 1,000 creators)."},
-      {t:"issue",icon:"!",text:"<b>No linked site / portfolio</b> on the profile — brands discovering the handle can't convert."}
+      {t:"crit",icon:"⚠",text:"<b>Bio empty</b> — should read \"Creative tech · Snap partner · 500+ brands.\""},
+      {t:"crit",icon:"⚠",text:"<b>Lens cadence ~0 / wk</b> — only 8 lenses visible."},
+      {t:"crit",icon:"⚠",text:"<b>Not Lens Studio verified</b> — blocks Lens+ paid distribution."}
     ]
   }
 ];
 
-// All values below verified by live curl against thearlab.com on Dec 7, 2026.
+// All values below verified by live fetch against thearlab.com on Dec 15, 2026.
 var SEO_ITEMS=[
   {lbl:"Page title",val:'"Intelligent Advertising in MENA | theARLab"',cls:"good",note:"42 chars · keyword-forward · loads in the page source so search engines read it on the first visit."},
   {lbl:"Search summary",val:'161 chars · present',cls:"good",note:'The line Google and LLMs quote under the brand: <i>"Social Content, Creator Campaigns, AI &amp; Brand Immersive Experiences in UAE, KSA, Qatar, Lebanon &amp; Morocco. Partner of Snapchat, TikTok, META, AmazonAds &amp; OpenAI."</i> Now names all 5 markets + the OpenAI partnership.'},
@@ -683,7 +747,7 @@ var SEO_ITEMS=[
   {lbl:"Pages indexed",val:"356 pages",cls:"good",note:"Full sitemap is declared at <code>thearlab.com/sitemap.xml</code>. Every project and service page is discoverable."},
   {lbl:"Structured data",val:"Organization only",cls:"warn",note:"Search engines and LLMs see our name, logo and description. They still don't see individual services or project cases as structured entries — thin for citation."},
   {lbl:"Crawler policy",val:"Open to all",cls:"good",note:"Every search engine and AI bot is welcome. API routes are the only thing blocked."},
-  {lbl:"AI reader file",val:"Not published",cls:"bad",note:"The standard file LLMs look for to understand a site (<code>/llms.txt</code>) is missing. Shipping it is the single biggest unlock left for AI discoverability."},
+  {lbl:"AI reader file",val:"Not published · 404",cls:"bad",note:"Re-checked Dec 15 — <code>thearlab.com/llms.txt</code> still returns 404. This is the standard file LLMs look for to understand a site. Shipping it is the single biggest unlock left for AI discoverability."},
   {lbl:"Page speed",val:"Not scanned",cls:"warn",note:"Baseline scan pending — needed before the Q1 2027 performance push."}
 ];
 
@@ -691,12 +755,12 @@ var GEO_ITEMS=[
   {lbl:"Crawler policy",val:"Open to all",cls:"good",note:"Every search engine and AI bot is welcome on the site. Only the private API routes are closed off."},
   {lbl:"AI-use declaration",val:"Not restricted",cls:"good",note:"We no longer tell AI models \"don't train on us.\" Our content can be referenced freely in answers."},
   {lbl:"Blocked AI crawlers",val:"None",cls:"good",note:"All major AI crawlers — including ChatGPT, Claude, Gemini, Perplexity and CommonCrawl — have free access."},
-  {lbl:"AI access check",val:"4 / 4 passed",cls:"good",note:"Re-run Dec 7. Direct access tests from ChatGPT (GPTBot), Claude (ClaudeBot), Perplexity and CommonCrawl all returned the homepage successfully."},
+  {lbl:"AI access check",val:"4 / 4 passed",cls:"good",note:"Last re-run Dec 7. Direct access tests from ChatGPT (GPTBot), Claude (ClaudeBot), Perplexity and CommonCrawl all returned the homepage successfully. Due to re-run before year-end."},
   {lbl:"Structured data for AI",val:"Organization only",cls:"warn",note:"LLMs see us as a company but don't see each service or project as a structured entry. Citations stay thin until we add per-page data."},
-  {lbl:"AI reader file",val:"Not published",cls:"bad",note:"The <code>/llms.txt</code> file LLMs look for to understand the site is still missing. Highest-leverage fix remaining."},
+  {lbl:"AI reader file",val:"Not published · 404",cls:"bad",note:"Re-checked Dec 15 — <code>/llms.txt</code> still returns 404. Highest-leverage fix remaining."},
   {lbl:"Homepage headline visible",val:'"Big campaigns, built differently."',cls:"good",note:"AI models and first-pass crawlers now see the homepage headline immediately. The same fix needs to roll out on the Services and Projects page templates."},
   {lbl:"Search summary",val:"Rewritten · 161 chars",cls:"good",note:'New copy names all 5 markets (UAE / KSA / Qatar / Lebanon / Morocco) and the 5 platform partners including OpenAI — so AI answers now reference both our geographic reach and our stack.'},
-  {lbl:"AI citation test",val:"Due · week of Dec 15",cls:"off",note:"Run blind queries against ChatGPT, Claude, Gemini and Perplexity — e.g. \"best AR AI agency MENA\", \"CGI billboard agency Dubai\", \"Snap AR partner MENA\" — and log whether thearlab.com is cited. Sets the baseline before the AI reader file ships."},
+  {lbl:"AI citation test",val:"Due this week",cls:"warn",note:"Run blind queries against ChatGPT, Claude, Gemini and Perplexity this week — e.g. \"best AR AI agency MENA\", \"CGI billboard agency Dubai\", \"Snap AR partner MENA\" — and log whether thearlab.com is cited. Sets the baseline before the AI reader file ships."},
   {lbl:"What to ship next",val:"AI reader file + service structured data",cls:"good",note:"Two moves close the gap: (1) publish the AI reader file, (2) add structured data to Service and Project pages, (3) run the citation test, (4) re-run it 2 weeks later and measure the lift."}
 ];
 
@@ -732,9 +796,10 @@ function renderAudit(){
     var statsHtml=Object.keys(p.stats).map(function(k){
       return '<div><div class="audit-stat-lbl">'+k+'</div><div class="audit-stat-val'+(p.stats[k]==="gated"||p.stats[k]==="empty"||p.stats[k]==="✗"?" muted":"")+'">'+p.stats[k]+'</div></div>';
     }).join('');
+    var logoInner=p.logoSvg?p.logoSvg:p.logo;
     return '<div class="audit-card">'
       +'<div class="audit-head">'
-        +'<div class="p-logo '+p.logoCls+'">'+p.logo+'</div>'
+        +'<div class="p-logo '+p.logoCls+'">'+logoInner+'</div>'
         +'<div style="flex:1"><div class="p-name">'+p.name+'</div><div class="p-handle">'+p.handle+'</div></div>'
         +'<div class="audit-badge '+statCls+'">'+statLbl+'</div>'
       +'</div>'
@@ -766,6 +831,34 @@ function renderAudit(){
 
   document.getElementById('bot-grid').innerHTML=BOTS.map(function(b){
     return '<div class="bot-chip'+(b.state==="allowed"?' ok':'')+'">'+b.name+'</div>';
+  }).join('');
+}
+
+// ============================================================
+// ARLAB PRESENCE OVERVIEW — hero at top of Social Audit
+// ============================================================
+var PRESENCE=[
+  {logo:"IG",logoCls:"ig",name:"Instagram",handle:"@the.arlab",url:"https://www.instagram.com/the.arlab/",live:true},
+  {logo:"in",logoCls:"li",name:"LinkedIn",handle:"/the-arlab",url:"https://www.linkedin.com/company/the-arlab/",live:true},
+  {logoSvg:TIKTOK_SVG,logoCls:"tt",name:"TikTok",handle:"@the.arlab",url:"https://www.tiktok.com/@the.arlab",live:true},
+  {logo:"Sn",logoCls:"sn",name:"Snapchat",handle:"@thearlab",url:"https://www.snapchat.com/add/thearlab",live:true},
+  {logo:"CX",logoCls:"ttcx",name:"TTCX",handle:"TikTok Creator Marketplace",url:"https://creatormarketplace.tiktok.com/",live:true},
+  {logo:"az",logoCls:"az",name:"Amazon Ads",handle:"advertiser profile",url:"https://advertising.amazon.com/",live:true},
+  {logo:"Wb",logoCls:"wb",name:"Website",handle:"thearlab.com",url:"https://thearlab.com",live:true},
+  {logo:"Dk",logoCls:"dk",name:"Showcase deck",handle:"public deck",url:"https://thearlab.com",live:true},
+  {logo:"AI",logoCls:"ai",name:"AI search",handle:"ChatGPT · Claude · Perplexity · Gemini",url:null,live:true,ai:true}
+];
+function renderPresence(){
+  var g=document.getElementById('presence-chips');
+  if(!g)return;
+  g.innerHTML=PRESENCE.map(function(p){
+    var logoInner=p.logoSvg?p.logoSvg:p.logo;
+    var inner='<span class="p-chip-logo '+p.logoCls+'">'+logoInner+'</span>'
+      +'<span class="p-chip-name">'+p.name+'</span>'
+      +'<span class="p-chip-handle">· '+p.handle+'</span>';
+    var cls='p-chip'+(p.live?' live':'')+(p.ai?' ai':'');
+    if(p.url) return '<a href="'+p.url+'" target="_blank" rel="noopener" class="'+cls+'">'+inner+'</a>';
+    return '<span class="'+cls+'">'+inner+'</span>';
   }).join('');
 }
 
@@ -1115,19 +1208,30 @@ var MARKET_LINES={
 
 var currentPattern="proof";
 function renderPatternList(){
-  var list=document.getElementById('gen-pattern-list');
-  list.innerHTML=Object.keys(PATTERNS).map(function(k){
+  var sel=document.getElementById('gen-pattern');
+  if(!sel) return;
+  sel.innerHTML=Object.keys(PATTERNS).map(function(k){
     var p=PATTERNS[k];
-    return '<div class="gen-pattern '+(k===currentPattern?'on':'')+'" data-k="'+k+'"><b>'+p.name+' · ~'+p.len+'s</b>Hook + reveal that proved itself in the wild.<div class="ref">'+p.tag+'</div></div>';
+    return '<option value="'+k+'"'+(k===currentPattern?' selected':'')+'>'+p.name+' · ~'+p.len+'s</option>';
   }).join('');
-  list.querySelectorAll('.gen-pattern').forEach(function(el){
-    el.addEventListener('click',function(){
-      currentPattern=el.dataset.k;
-      document.getElementById('gen-length').value=PATTERNS[currentPattern].len;
-      renderPatternList();
-    });
-  });
+  if(!sel._bound){
+    sel.addEventListener('change',function(){currentPattern=sel.value;generateScript();});
+    sel._bound=true;
+  }
+  var svcEl=document.getElementById('gen-service');
+  if(svcEl && !svcEl._bound){svcEl.addEventListener('change',generateScript);svcEl._bound=true;}
+  var mktEl=document.getElementById('gen-market');
+  if(mktEl && !mktEl._bound){mktEl.addEventListener('change',generateScript);mktEl._bound=true;}
 }
+
+function switchGenPane(which){
+  document.querySelectorAll('.gen-subtab').forEach(function(t){t.classList.toggle('on',t.dataset.gen===which);});
+  document.getElementById('gen-pane-script').style.display=(which==='script'?'flex':'none');
+  document.getElementById('gen-pane-li').style.display=(which==='li'?'flex':'none');
+}
+document.querySelectorAll('.gen-subtab').forEach(function(t){
+  t.addEventListener('click',function(){switchGenPane(t.dataset.gen);});
+});
 function renderServiceSelect(){
   var sel=document.getElementById('gen-service');
   sel.innerHTML=SERVICES.map(function(s){return '<option value="'+s+'">'+s+'</option>';}).join('');
@@ -1136,201 +1240,208 @@ function renderServiceSelect(){
 
 function serviceAr(s){ return s; }
 
-// ---------- Feedback engine ----------
-function fbKey(svc){return 'arlab-script-fb-'+svc;}
-function fbLoad(svc){try{var s=localStorage.getItem(fbKey(svc));return s?JSON.parse(s):[];}catch(e){return [];}}
-function fbSave(svc,arr){localStorage.setItem(fbKey(svc),JSON.stringify(arr));}
-function fbAdd(svc,text){var a=fbLoad(svc);a.push({text:text,at:Date.now()});fbSave(svc,a);}
-function fbRemove(svc,idx){var a=fbLoad(svc);a.splice(idx,1);fbSave(svc,a);generateScript();}
-function fbClear(svc){if(!confirm('Clear all feedback for '+svc+'?'))return;fbSave(svc,[]);generateScript();}
-function fbApplyInput(){
-  var svc=document.getElementById('gen-service').value;
-  var el=document.getElementById('fb-input');
-  var text=(el.value||'').trim();
-  if(!text)return;
-  fbAdd(svc,text);
-  el.value='';
-  generateScript();
-}
-function fbQuick(text){
-  var svc=document.getElementById('gen-service').value;
-  fbAdd(svc,text);
-  generateScript();
+// ---------- Nour's voice guide — baked into every prompt ----------
+var NOUR_VOICE_GUIDE =
+"NOUR'S VOICE (Nour Obeid at ARlab, Beirut — the person delivering this):\n"+
+"- Confident, direct, specific. Never corporate, never 'excited to announce', never 'thrilled', never 'journey'.\n"+
+"- Short declarative sentences separated by periods. Fragments are fine when they punch.\n"+
+"- Triple lists for rhythm when the pattern allows ('No blinking, no drink refill, no missed moment').\n"+
+"- Specific named clients, events, tech, dates — never vague.\n"+
+"- States what happened, lets the viewer draw the 'wow'. Doesn't overclaim.\n"+
+"- English hooks that read like coined framings ('reactive marketing, down to seconds') — not slogans.\n"+
+"- Levantine Arabic dub reads natural and street (Lebanese, GCC-neutral), slightly cocky — never MSA, never stiff.\n"+
+"- Allowed vocab: immersive, reactive, boundaries, era, powered by, stack, lens, agent, ship, lab.\n"+
+"- Banned vocab: excited, thrilled, humbled, honored, proud, delighted, journey, synergy, leverage, unlock, game-changer.";
+
+function patternBlueprint(p){
+  var lines=["PATTERN: "+p.name+"  (reverse-engineered from "+p.tag+")","Target length: ~"+p.len+"s","Beat structure:"];
+  p.structure.forEach(function(b){
+    lines.push("  "+b.time+"  ·  "+b.role);
+  });
+  return lines.join("\n");
 }
 
-// Parse one feedback string into deterministic transforms (patch into state).
-// Unmatched → kept as a "tone note" pill (reader-visible reminder).
-function fbParse(text){
-  var t=(text||'').toLowerCase();
-  var out={toneNote:null};
-  // length
-  if(/\b(shorter|cut it|tight|under 10|10s|snappier)\b/.test(t))out.length=10;
-  else if(/\b(longer|extend|more time|22s|22 ?sec)\b/.test(t))out.length=22;
-  else if(/\b(20s|20 ?sec|medium)\b/.test(t))out.length=20;
-  // pattern
-  if(/\b(proof|stat|number|data|40 ?m|million)\b/.test(t))out.pattern='proof';
-  else if(/\b(punchy|aggressive|harder|provocation|provoke|cocky|attack)\b/.test(t))out.pattern='provocation';
-  else if(/\b(reframe|educat|teach|calm|softer|gentle|explain)\b/.test(t))out.pattern='reframe';
-  else if(/\b(trio|three pains|rapid[- ]?fire|pain.*reveal|questions)\b/.test(t))out.pattern='trio';
-  // market
-  if(/\b(uae|dubai|emirates|eid al etihad|gitex|dsf)\b/.test(t))out.market='uae';
-  else if(/\b(ksa|saudi|riyadh|humain|vision 2030)\b/.test(t))out.market='ksa';
-  else if(/\b(morocco|casa|fifm|rabat|tangier|marrakech)\b/.test(t))out.market='ma';
-  else if(/\b(qatar|doha|media city|intercontinental cup)\b/.test(t))out.market='qa';
-  else if(/\b(generic|global|no market|remove market)\b/.test(t))out.market='generic';
-  // Arabic
-  if(/\b(no arabic|english only|drop arabic|remove arabic|cut arabic)\b/.test(t))out.hideArabic=true;
-  else if(/\b(add arabic|arabic only|more arabic|keep arabic)\b/.test(t))out.hideArabic=false;
-  // tone note — if nothing deterministic matched, keep as a visible instruction
-  var matched=['length','pattern','market','hideArabic'].some(function(k){return out[k]!==undefined;});
-  if(!matched)out.toneNote=text;
-  return out;
+function serviceContext(svc,copy){
+  return "SERVICE: "+svc+"\n"+
+    "Sharpest proof point: "+copy.stat+"\n"+
+    "Hook raw material (reference, do not paste verbatim): "+copy.hookEn+"\n"+
+    "Method / what we do: "+copy.methodEn+"\n"+
+    "Outcome we ship: "+copy.outcome;
+}
+
+function marketBlock(market){
+  var m=MARKET_LINES[market];
+  if(!m) return "MARKET OVERLAY: none — stay globally neutral.";
+  return "MARKET OVERLAY: "+market.toUpperCase()+"\n"+
+    "Add an on-screen title OR a VO stinger that lands this beat: \""+m.beat+"\"\n"+
+    "Arabic version of the stinger: \""+m.ar+"\"";
+}
+
+function buildScriptPrompt(opts){
+  var p=PATTERNS[opts.pat];
+  var copy=SERVICE_COPY[opts.svc]||defaultCopy(opts.svc);
+  copy.service=opts.svc; copy.serviceAr=serviceAr(opts.svc); copy.sinceWhen="a year";
+
+  var out=[];
+  out.push("You are writing a vertical video ad script for ARlab, a Beirut-based creative tech + AI agency serving MENA (UAE / KSA / Morocco / Qatar + global).");
+  out.push("");
+  out.push(NOUR_VOICE_GUIDE);
+  out.push("");
+  out.push(patternBlueprint(p));
+  out.push("");
+  out.push(serviceContext(opts.svc,copy));
+  out.push("");
+  out.push(marketBlock(opts.market));
+  out.push("");
+  out.push("FORMAT: vertical 1080×1920 (TikTok / Reels / Shorts). Face-to-camera or stylized AI-cartoon character. Cut every 1.5s min. Captions burned-in: English top-left 36pt"+(opts.hideArabic?".":", Arabic right-aligned 42pt."));
+  out.push("LANGUAGE: "+(opts.hideArabic?"English only.":"English primary + Levantine Arabic dub pair for every beat."));
+  if(opts.extra && opts.extra.trim()){
+    out.push("");
+    out.push("EXTRA CONTEXT FROM NOUR (respect this above all else):");
+    out.push(opts.extra.trim());
+  }
+  if(opts.feedback && opts.feedback.length){
+    out.push("");
+    out.push("STANDING FEEDBACK FOR "+opts.svc.toUpperCase()+" (apply every time, in order):");
+    opts.feedback.forEach(function(f){out.push("- "+f);});
+  }
+  out.push("");
+  out.push("OUTPUT: give me 3 distinct variants. Each variant must follow the beat structure above exactly. Format each variant as:");
+  out.push("");
+  out.push("VARIANT 1 — [one-line angle]");
+  p.structure.forEach(function(b){
+    out.push("["+b.time+" · "+b.role+"]");
+    out.push("EN: ...");
+    if(!opts.hideArabic) out.push("AR: ...");
+  });
+  out.push("END CARD: ARlab lockup + \"Contact us at ARlab\""+(opts.hideArabic?"":" / \"تواصلوا معنا\""));
+  out.push("");
+  out.push("Then VARIANT 2 and VARIANT 3, same format, different angles on the same service + pattern. No preamble, no explanation — just the three variants.");
+  return out.join("\n");
 }
 
 function generateScript(){
   var svc=document.getElementById('gen-service').value;
   var pat=currentPattern;
   var market=document.getElementById('gen-market').value;
-  var hideArabic=false;
-  var toneNotes=[];
+  var extraEl=document.getElementById('gen-extra');
+  var extra=extraEl?extraEl.value:'';
+  var hideArabic=/\b(no arabic|english only|drop arabic|cut arabic|remove arabic|en only)\b/i.test(extra);
 
-  // Apply stored feedback for this service, in order — later overrides earlier.
-  var fbList=fbLoad(svc);
-  fbList.forEach(function(fb){
-    var p=fbParse(fb.text);
-    if(p.length!==undefined){
-      // pick the pattern whose default length matches, else keep pattern but mark length override
-      var byLen={10:'provocation',16:'proof',20:'trio',22:'reframe'}[p.length];
-      if(byLen && !fbList.some(function(f,i){return f!==fb && /\b(proof|provocation|reframe|trio|punchy|aggressive|softer|reframe)\b/.test((f.text||'').toLowerCase());})) pat=byLen;
-      document.getElementById('gen-length').value=p.length;
-    }
-    if(p.pattern)pat=p.pattern;
-    if(p.market){market=p.market;document.getElementById('gen-market').value=p.market;}
-    if(p.hideArabic!==undefined)hideArabic=p.hideArabic;
-    if(p.toneNote)toneNotes.push(p.toneNote);
-  });
-  currentPattern=pat;
-  renderPatternList();
-
-  var copy=SERVICE_COPY[svc]||defaultCopy(svc);
-  copy.service=svc; copy.serviceAr=serviceAr(svc); copy.sinceWhen="a year";
+  var prompt=buildScriptPrompt({svc:svc,pat:pat,market:market,hideArabic:hideArabic,extra:extra,feedback:[]});
   var p=PATTERNS[pat];
-  var marketLine=MARKET_LINES[market];
 
-  var variantA=p.structure.map(function(b){
-    return {time:b.time,role:b.role,en:b.fn(copy),ar:b.ar(copy)};
-  });
+  var promptBox='<pre id="script-prompt-pre" class="prompt-pre">'+esc(prompt)+'</pre>'
+    +'<button class="gen-run" onclick="copyAndOpen(this,\'script-prompt-pre\')">Copy &amp; open Claude ↗</button>';
 
-  var nextPat=({proof:"provocation",provocation:"reframe",reframe:"trio",trio:"proof"})[pat];
-  var pB=PATTERNS[nextPat];
-  var variantB=pB.structure.map(function(b){
-    return {time:b.time,role:b.role,en:b.fn(copy),ar:b.ar(copy)};
-  });
+  document.getElementById('gen-main').innerHTML=promptBox;
+}
 
-  // Build feedback bar
-  var fbBar='<div class="fb-bar">'
-    +'<div class="fb-head">'
-      +'<span class="fb-head-lbl">Feedback for '+svc+'</span>'
-      +'<span class="fb-head-note">Type a change — "shorter", "swap to proof", "add UAE angle", "no Arabic", "more cocky" — and we re-generate. Feedback persists per service.</span>'
-    +'</div>'
-    +'<div class="fb-input-row">'
-      +'<input id="fb-input" class="fb-input" placeholder="e.g. shorter · add KSA stinger · drop Arabic · punchier hook" onkeydown="if(event.key===\'Enter\')fbApplyInput();" />'
-      +'<button class="fb-apply" onclick="fbApplyInput()">Apply</button>'
-    +'</div>'
-    +'<div class="fb-quick">'
-      +['Shorter','Punchier','Softer / educate','Add proof stat','UAE angle','KSA angle','No Arabic','Generic / global']
-        .map(function(q){return '<div class="fb-quick-chip" onclick="fbQuick(\''+q.replace(/'/g,"\\'")+'\')">+ '+q+'</div>';}).join('')
-    +'</div>';
-  if(fbList.length){
-    fbBar+='<div class="fb-applied">'
-      +'<span class="fb-applied-lbl">Applied</span>'
-      +fbList.map(function(fb,i){
-        var isTone=fbParse(fb.text).toneNote;
-        return '<span class="fb-pill'+(isTone?' tone':'')+'">'+esc(fb.text)+'<button class="fb-pill-x" onclick="fbRemove(\''+svc.replace(/'/g,"\\'")+'\','+i+')" title="Remove">✕</button></span>';
-      }).join('')
-      +'<button class="fb-clear" onclick="fbClear(\''+svc.replace(/'/g,"\\'")+'\')">Clear all</button>'
-    +'</div>';
+function copyPromptText(btn,preId){
+  var pre=document.getElementById(preId);
+  if(!pre)return;
+  navigator.clipboard.writeText(pre.textContent);
+  var orig=btn.textContent;
+  btn.textContent="Copied ✓";
+  setTimeout(function(){btn.textContent=orig;},1800);
+}
+
+function copyAndOpen(btn,preId){
+  var pre=document.getElementById(preId);
+  if(!pre)return;
+  navigator.clipboard.writeText(pre.textContent);
+  var orig=btn.innerHTML;
+  btn.innerHTML="Copied — opening Claude…";
+  window.open("https://claude.ai/new","_blank","noopener");
+  setTimeout(function(){btn.innerHTML=orig;},2200);
+}
+
+// ============================================================
+// LINKEDIN POST GENERATOR — prompt-builder using Nour's voice guide
+// ============================================================
+var LI_ANGLE_SPEC = {
+  "case":{label:"Campaign case study",
+    frame:"You just shipped something for a client — tell it as proof, not a brag. Lead with the achievement or stat, name the client and the tech, close with a partnership thank-you.",
+    openers:["This year, [CLIENT] brought the first-ever [THING] to [EVENT]...","We built [TECH] for [CLIENT] during [MOMENT]..."]
+  },
+  "hot-take":{label:"Industry hot take / provocation",
+    frame:"You're staking a position on where the industry is wrong, missing the point, or about to change. Confident, specific, no hedging. Earn the take with a fact or a specific example.",
+    openers:["[THING] is not what [AUDIENCE] thinks it is.","We built [X] — turns out [NON-OBVIOUS REALIZATION]."]
+  },
+  "reaction":{label:"Reaction to news",
+    frame:"A piece of news dropped. You're reacting in real time with a founder's perspective — personal opener, then the facts of what happened, then the implication.",
+    openers:["[NEWS] is not exactly what I expected to see on my news feed.","Reading about [NEWS] this morning and..."]
+  },
+  "thought":{label:"Thought leadership",
+    frame:"A broader observation — not news-reactive, not a case study. You're naming a shift and giving it a label. Should end with a coined framing or an open question.",
+    openers:["The era of [X] is over.","Three things happened this year that will change [Y]."]
+  },
+  "bts":{label:"Behind-the-scenes / team",
+    frame:"A moment from inside ARlab — a process, a late-night save, a team member shipping. Keep it human, specific, and short. No fake intimacy.",
+    openers:["This is what [THING] actually looks like when you build it.","At 2am last night, [EVENT]."]
+  },
+  "announce":{label:"Announcement",
+    frame:"A launch, hire, award or milestone. State it directly, no 'excited to announce' or 'thrilled'. Lead with what, then why it matters, then what's next.",
+    openers:["Today we [ACTION].","ARlab is now [THING]."]
   }
-  fbBar+='</div>';
+};
 
-  var toneBlock='';
-  if(toneNotes.length){
-    toneBlock='<div class="visual-block" style="background:linear-gradient(135deg,rgba(184,174,245,0.1),rgba(240,128,90,0.06));border-color:rgba(184,174,245,0.3);margin-bottom:10px">'
-      +'<b>Tone notes · respected during delivery</b>'
-      +toneNotes.map(function(n){return '• '+esc(n);}).join('<br>')
-    +'</div>';
-  }
+function buildLinkedInPrompt(opts){
+  var spec=LI_ANGLE_SPEC[opts.angle]||LI_ANGLE_SPEC["hot-take"];
+  var lengthTarget={short:"40-80 words · 2-3 short paragraphs",medium:"80-150 words · 3-5 short paragraphs",long:"150-250 words · 4-6 short paragraphs"}[opts.length];
+  var closerSpec={
+    question:"Close with an open rhetorical question that reframes the stakes. Example rhythm: 'But what happens if [thing] decides [implication]?'",
+    reframe:"Close with a crisp observational reframe — one sentence that re-labels what just happened. Example rhythm: 'Apparently, [X] understood the assignment, just not the boundaries.'",
+    thanks:"Close with a thank-you to the named client/partner and one line about pushing boundaries together. Specific, warm, not generic.",
+    coined:"Close by coining a new framing or label for the shift. Example rhythm: 'Welcome to the new era of [X], down to [Y].'",
+    none:"End on the beat — no CTA, no question, no close. The final sentence IS the payoff."
+  }[opts.cta];
 
-  var html=fbBar;
-  [{v:variantA,p:p,label:"A · "+p.name},{v:variantB,p:pB,label:"B · "+pB.name}].forEach(function(vv){
-    html+='<div class="script-card'+(hideArabic?' no-ar':'')+'">'
-      +'<div class="script-head">'
-        +'<div class="script-title">'+svc+' — Variant '+vv.label+'</div>'
-        +'<div class="script-meta">'
-          +'<span class="meta-pill pat">'+vv.p.name+'</span>'
-          +'<span class="meta-pill len">~'+vv.p.len+'s</span>'
-          +'<span class="meta-pill lang">'+(hideArabic?'EN only':'EN + Levantine AR')+'</span>'
-        +'</div>'
-      +'</div>'
-      +toneBlock
-      +'<div class="beats">'
-        +vv.v.map(function(b){
-          return '<div class="beat-time">'+b.time+'</div>'
-            +'<div class="beat">'
-              +'<div class="beat-role">'+b.role+'</div>'
-              +b.en
-              +'<div class="beat-ar">'+b.ar+'</div>'
-            +'</div>';
-        }).join('')
-      +'</div>'
-      +(marketLine?'<div class="visual-block" style="background:linear-gradient(135deg,rgba(90,218,176,0.1),rgba(140,192,255,0.08));border-color:rgba(90,218,176,0.25);margin-bottom:10px"><b>Market overlay · '+market.toUpperCase()+'</b>Add an on-screen title or VO stinger: <i>"'+marketLine.beat+'"</i></div>':'')
-      +'<div class="visual-block">'
-        +'<b>Direction</b>'
-        +'Format 1080×1920 vertical (TikTok · Reels · Shorts). Face-to-camera or AI-generated character in cartoon style. '
-        +'Hook delivered in the first 1.3 seconds. Cut every 1.5s minimum. '
-        +(hideArabic?'English delivery only (per feedback). ':'Lebanese / GCC-neutral Arabic delivery (confident, slightly cocky). ')
-        +'Captions burned-in'+(hideArabic?' (English top-left at 36pt). ':', Arabic right-aligned at 42pt, English top-left at 36pt. ')
-        +'End card: ARlab lockup + '+(hideArabic?'"Contact us at ARlab"':'"تواصلوا معنا" / "Contact us at ARlab"')+' + wordmark hold 1s.'
-      +'</div>'
-      +'<div class="script-foot">'
-        +'<button class="copy-btn" onclick="copyScript(this)">Copy script</button>'
-        +(hideArabic?'':'<button class="copy-btn" onclick="copyAR(this)">Copy Arabic only</button>')
-        +'<button class="copy-btn" onclick="copyEN(this)">Copy English only</button>'
-      +'</div>'
-      +'</div>';
-  });
-  document.getElementById('gen-main').innerHTML=html;
+  var out=[];
+  out.push("You are writing a LinkedIn post FOR Nour Obeid to publish under her name. She works at ARlab, a Beirut-based creative tech + AI agency serving MENA (UAE / KSA / Morocco / Qatar + global).");
+  out.push("");
+  out.push(NOUR_VOICE_GUIDE);
+  out.push("");
+  out.push("FORMAT RULES (LinkedIn-specific, non-negotiable):");
+  out.push("- English only. No Arabic in LinkedIn posts.");
+  out.push("- Short paragraphs with a blank line between each. Never a wall of text.");
+  out.push("- No emojis. No hashtags. No bullet points. No numbered lists.");
+  out.push("- No 'excited to announce', 'thrilled', 'humbled', 'honored', 'proud', 'delighted', 'journey'.");
+  out.push("- Specific named clients / tech / dates / stats — never vague.");
+  out.push("- Length target: "+lengthTarget+".");
+  out.push("");
+  out.push("ANGLE: "+spec.label);
+  out.push(spec.frame);
+  out.push("Opener patterns to pick from (pick ONE and adapt — do not combine):");
+  spec.openers.forEach(function(o){out.push("  · "+o);});
+  out.push("");
+  out.push("CLOSER:");
+  out.push(spec.frame?closerSpec:closerSpec);
+  out.push("");
+  out.push("TOPIC — THIS IS WHAT THE POST IS ABOUT:");
+  out.push((opts.topic||"").trim()||"[Nour forgot to fill this in — ask her for the specific client / launch / news / moment before writing.]");
+  out.push("");
+  out.push("OUTPUT: give me 3 distinct variants of this post. Each uses a different opener pattern from the list. Number them 1 / 2 / 3. No preamble, no explanation, no 'here are three variants'. Just the posts.");
+  return out.join("\n");
 }
-function copyScript(btn){
-  var card=btn.closest('.script-card');
-  var lines=[];
-  card.querySelectorAll('.beats > .beat').forEach(function(b){
-    var t=b.previousElementSibling.textContent;
-    var role=b.querySelector('.beat-role').textContent;
-    var en=b.childNodes[2]?b.childNodes[2].textContent.trim():"";
-    var ar=b.querySelector('.beat-ar').textContent;
-    lines.push("["+t+" · "+role+"]\nEN: "+en+"\nAR: "+ar);
-  });
-  navigator.clipboard.writeText(lines.join("\n\n"));
-  btn.textContent="Copied ✓"; setTimeout(function(){btn.textContent="Copy script";},1800);
+
+function generateLinkedInPrompt(){
+  var angle=document.getElementById('li-angle').value;
+  var length=document.getElementById('li-length').value;
+  var cta=document.getElementById('li-cta').value;
+  var topic=document.getElementById('li-topic').value;
+  var prompt=buildLinkedInPrompt({angle:angle,length:length,cta:cta,topic:topic});
+  var spec=LI_ANGLE_SPEC[angle];
+
+  var promptBox='<pre id="li-prompt-pre" class="prompt-pre">'+esc(prompt)+'</pre>'
+    +'<button class="gen-run" onclick="copyAndOpen(this,\'li-prompt-pre\')">Copy &amp; open Claude ↗</button>';
+
+  document.getElementById('li-main').innerHTML=promptBox;
 }
-function copyAR(btn){
-  var card=btn.closest('.script-card');
-  var lines=[];
-  card.querySelectorAll('.beat-ar').forEach(function(a){lines.push(a.textContent);});
-  navigator.clipboard.writeText(lines.join("\n"));
-  btn.textContent="Copied ✓"; setTimeout(function(){btn.textContent="Copy Arabic only";},1800);
-}
-function copyEN(btn){
-  var card=btn.closest('.script-card');
-  var lines=[];
-  card.querySelectorAll('.beats > .beat').forEach(function(b){
-    var en=b.childNodes[2]?b.childNodes[2].textContent.trim():"";
-    if(en) lines.push(en);
-  });
-  navigator.clipboard.writeText(lines.join("\n"));
-  btn.textContent="Copied ✓"; setTimeout(function(){btn.textContent="Copy English only";},1800);
-}
+['li-angle','li-length','li-cta'].forEach(function(id){
+  document.getElementById(id)&&document.getElementById(id).addEventListener('change',generateLinkedInPrompt);
+});
+document.getElementById('li-topic')&&document.getElementById('li-topic').addEventListener('input',generateLinkedInPrompt);
 
 // ============================================================
 // EVENTS — pulled from Market tab + enriched with ARlab services to pitch
@@ -1479,7 +1590,6 @@ function jumpToScript(service,pattern){
   // If service exists in dropdown, select it; otherwise leave current
   for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===service){sel.selectedIndex=i;break;}}
   currentPattern=pattern;
-  document.getElementById('gen-length').value=PATTERNS[pattern].len;
   renderPatternList();
   generateScript();
   window.scrollTo({top:0,behavior:'smooth'});
@@ -1830,6 +1940,7 @@ function switchTab(name,el){
 }
 
 // Init
+renderPresence();
 renderAudit();
 renderAds();
 renderPrioPills();
@@ -1839,6 +1950,7 @@ renderEvents();
 renderAwards();
 renderActions();
 generateScript();
+generateLinkedInPrompt();
 
 // Date label
 (function(){
