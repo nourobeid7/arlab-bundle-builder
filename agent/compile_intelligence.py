@@ -259,14 +259,15 @@ def call_agent(system_prompt: str, newsletters: list[dict], services: list[dict]
             }
         ],
     }
-    resp = client.messages.create(
+    with client.messages.stream(
         model=MODEL,
         max_tokens=24000,
         system=[{"type": "text", "text": system_prompt, "cache_control": {"type": "ephemeral"}}],
         tools=[tool],
         tool_choice={"type": "tool", "name": "submit_service_updates"},
         messages=[user_block],
-    )
+    ) as stream:
+        resp = stream.get_final_message()
     print(f"[agent] usage: in={resp.usage.input_tokens} out={resp.usage.output_tokens}", file=sys.stderr)
     for block in resp.content:
         if block.type == "tool_use" and block.name == "submit_service_updates":
