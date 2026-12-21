@@ -462,7 +462,7 @@ body{
 <div class="header">
   <div><h1>Marketing Dashboard</h1></div>
   <div class="header-right">
-    <span class="date-label" id="last-refresh-label">Last refresh: Dec 19, 2026</span>
+    <span class="date-label" id="last-refresh-label">Last refresh: Dec 21, 2026</span>
   </div>
 </div>
 
@@ -489,7 +489,7 @@ body{
 
   <!-- Overall social health · verified Dec 7, 2026 -->
   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px">
-    <div class="kpi" style="flex:0 1 auto;min-width:200px"><div class="kpi-label">Weekly Growth</div><div class="kpi-val" style="color:#8fe3a2">+384</div><div class="kpi-sub"><span class="up">IG +330 · LI +55 · TT −1 · Snap private</span></div></div>
+    <div class="kpi" style="flex:0 1 auto;min-width:200px"><div class="kpi-label">Weekly Growth</div><div class="kpi-val" style="color:#8fe3a2">+422</div><div class="kpi-sub"><span class="up">IG +365 · LI +58 · TT −1 · Snap private</span></div></div>
     <div class="kpi" style="flex:0 1 auto;min-width:200px"><div class="kpi-label">AI Visibility</div><div class="kpi-val" style="color:#8fe3a2">Open to all</div><div class="kpi-sub"><span class="up">4 / 4 AI bots return 200</span></div></div>
     <div class="kpi" style="flex:0 1 auto;min-width:200px"><div class="kpi-label">Avg Cadence</div><div class="kpi-val">~2 / wk</div><div class="kpi-sub"><span class="down">below 4 / wk benchmark</span></div></div>
   </div>
@@ -685,7 +685,7 @@ var SERVICES=[
 ];
 
 // ============================================================
-// SOCIAL AUDIT — verified Dec 19, 2026 from thearlab.com footer + public profiles
+// SOCIAL AUDIT — verified Dec 21, 2026 from thearlab.com footer + public profiles
 // ============================================================
 var TIKTOK_SVG='<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.92a8.16 8.16 0 0 0 4.77 1.52V6.99a4.85 4.85 0 0 1-1.84-.3z" fill="#fff"/></svg>';
 var IG_SVG='<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>';
@@ -701,7 +701,7 @@ var SOCIAL_AUDIT=[
     logo:"IG",logoCls:"p-ig",name:"Instagram",handle:"@the.arlab",
     verified:true,status:"warn",
     url:"https://www.instagram.com/the.arlab/",
-    stats:{Followers:"5,156<span style='display:block;font-size:10px;font-weight:600;color:#8fe3a2;letter-spacing:0;margin-top:3px;line-height:1.1'>+330 this week</span>",Cadence:"~5-6 / wk",Benchmark:"4-5 / wk"},
+    stats:{Followers:"5,232<span style='display:block;font-size:10px;font-weight:600;color:#8fe3a2;letter-spacing:0;margin-top:3px;line-height:1.1'>+365 this week</span>",Cadence:"~5-6 / wk",Benchmark:"4-5 / wk"},
     findings:[
       {t:"good",icon:"✓",text:"<b>Bio updated</b> — fresh positioning live in profile."},
       {t:"good",icon:"✓",text:"<b>Verified badge</b> live — only ARlab handle with a blue check."},
@@ -723,6 +723,8 @@ var SOCIAL_AUDIT=[
     logoSvg:TIKTOK_SVG,logoCls:"p-tt",name:"TikTok",handle:"@the.arlab",
     verified:false,status:"warn",
     url:"https://www.tiktok.com/@the.arlab",
+    // TT followers fetch blocked 2026-12-21 — number stale
+    // TT cadence fetch blocked 2026-12-21 — number stale
     stats:{Followers:"1,538<span style='display:block;font-size:10px;font-weight:600;color:#f0948a;letter-spacing:0;margin-top:3px;line-height:1.1'>−1 this week</span>",Cadence:"~3 / wk<span style='display:block;font-size:10px;font-weight:500;color:var(--text3);letter-spacing:0;margin-top:2px;line-height:1.1'>live via yt-dlp · verified Dec 19</span>",Benchmark:"5-7 / wk"},
     findings:[
       {t:"good",icon:"✓",text:"<b>Bio updated</b> — fresh positioning live in profile."},
@@ -734,7 +736,7 @@ var SOCIAL_AUDIT=[
     logo:"in",logoCls:"p-li",name:"LinkedIn",handle:"/company/the-arlab",
     verified:false,status:"warn",
     url:"https://www.linkedin.com/company/the-arlab/",
-    stats:{Followers:"20,242<span style='display:block;font-size:10px;font-weight:600;color:#8fe3a2;letter-spacing:0;margin-top:3px;line-height:1.1'>+55 this week</span>",Cadence:"~2 / wk",Benchmark:"3-5 / wk"},
+    stats:{Followers:"20,253<span style='display:block;font-size:10px;font-weight:600;color:#8fe3a2;letter-spacing:0;margin-top:3px;line-height:1.1'>+58 this week</span>",Cadence:"~2 / wk",Benchmark:"3-5 / wk"},
     findings:[
       {t:"crit",icon:"⚠",text:"<b>Cadence ~2 / wk</b> — benchmark is 3-5 / wk for a 20K page."},
       {t:"issue",icon:"!",text:"<b>Add founder POV posts</b> — outperforms brand page 3-4x."},
